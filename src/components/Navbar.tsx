@@ -17,35 +17,23 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const leftNav = [
-    { label: 'Home', active: true },
-    { label: 'News' },
-    { label: 'Reviews' }
-  ];
-
-  const rightNav = [
-    { label: 'Guides' },
-    { label: 'Comparisons' },
-    { label: 'Motorcycles' }
+  const navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'News', href: '/#news' },
+    { label: 'Reviews', href: '/#reviews' },
+    { label: 'Guides', href: '/#guides' },
+    { label: 'Comparisons', href: '/#comparisons' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact', href: '/contact' }
   ];
 
   return (
     <>
       <header className={`navbar ${scrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'menu-open' : ''}`}>
         <div className="container">
-          <div className="nav-grid">
-            {/* Left Nav */}
-            <nav className="nav-group left desktop-nav">
-              {leftNav.map((item) => (
-                <Link key={item.label} href="#" className={`nav-item ${item.active ? 'active' : ''}`}>
-                  <span className="nav-label">{item.label}</span>
-                  <span className="nav-indicator"></span>
-                </Link>
-              ))}
-            </nav>
-
-            {/* Centered Logo */}
-            <Link href="/" className="logo-center">
+          <div className="nav-traditional">
+            {/* Logo Left */}
+            <Link href="/" className="nav-logo-link">
               <img 
                 src="/iride.ma logo White.svg" 
                 alt="iRide.ma Morocco Logo" 
@@ -53,18 +41,18 @@ const Navbar = () => {
               />
             </Link>
 
-            {/* Right Nav */}
-            <nav className="nav-group right desktop-nav">
-              {rightNav.map((item) => (
-                <Link key={item.label} href="#" className="nav-item">
-                  <span className="nav-label">{item.label}</span>
-                  <span className="nav-indicator"></span>
-                </Link>
-              ))}
-            </nav>
+            {/* Nav Menu Right */}
+            <div className="nav-right-side">
+              <nav className="desktop-nav-traditional">
+                {navLinks.map((link) => (
+                  <a key={link.label} href={link.href} className="nav-item">
+                    <span className="nav-label">{link.label}</span>
+                    <span className="nav-indicator"></span>
+                  </a>
+                ))}
+              </nav>
 
-            {/* Mobile Actions */}
-            <div className="mobile-actions">
+              {/* Mobile Toggle */}
               <button 
                 className="mobile-toggle" 
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -77,19 +65,19 @@ const Navbar = () => {
         </div>
       </header>
 
-      {/* Mobile Menu Drawer (same as before but functional) */}
+      {/* Mobile Menu Drawer */}
       <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-content">
           <nav className="mobile-nav-links">
-            {[...leftNav, ...rightNav].map((item) => (
-              <Link 
-                key={item.label} 
-                href="#" 
+            {navLinks.map((link) => (
+              <a 
+                key={link.label}
+                href={link.href} 
                 className="mobile-nav-item"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                {item.label}
-              </Link>
+                {link.label}
+              </a>
             ))}
           </nav>
         </div>

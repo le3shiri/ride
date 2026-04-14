@@ -7,14 +7,14 @@ export default function Home() {
   return (
     <main>
       <Navbar />
-      <Hero />
+      <section id="home"><Hero /></section>
       <FeaturedArticle />
-      <NewsGrid />
-      <Reviews />
-      <Comparison />
-      <Guides />
+      <section id="news"><NewsGrid /></section>
+      <section id="reviews"><Reviews /></section>
+      <section id="comparisons"><Comparison /></section>
+      <section id="guides"><Guides /></section>
       <Trending />
-      <Footer />
+      <section id="contact"><Footer /></section>
     </main>
   );
 }

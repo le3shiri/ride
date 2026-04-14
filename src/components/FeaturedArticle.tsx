@@ -1,41 +1,56 @@
 import React from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 export const FeaturedArticle = () => (
-    <section className="featured-gallery">
-      <div className="gallery-layout">
-        <div className="gallery-text-side">
-          <div className="gallery-meta">
-            <span className="gallery-no">01</span>
-            <div className="gallery-line"></div>
-            <span className="gallery-cat">FEATURED REPORT</span>
-          </div>
-          
-          <h2 className="gallery-title slide-up">
-            SAHARA<br/>
-            <span className="accent-red">DREAMS</span>
-          </h2>
-          
-          <p className="gallery-excerpt fade-in">
-            Following the spine of the High Atlas toward the red horizons of Merzouga. An exploration of silence, sand, and the spirit of the GS.
-          </p>
-          
-          <div className="gallery-footer">
-            <button className="btn btn-primary btn-glow">
-              <span>Read Manuscript</span>
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </div>
-        
-        <div className="gallery-image-side">
-          <div className="image-frame">
+    <section className="featured-panorama brutalist-shared">
+      
+      <div className="container">
+        <div className="panorama-frame">
+          <div className="panorama-image-wrapper">
+            {/* Technical HUD Marker */}
+            <div className="p-hud-marker">
+              <span className="p-hud-label">EXP_ID / MERZ_01</span>
+              <span className="p-hud-val">COORD: 31.08° N</span>
+            </div>
+
             <img 
-              src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=2070" 
-              alt="Epic Moroccan Road" 
-              className="gallery-img"
+              src="https://images.unsplash.com/photo-1489493585363-d69421e0dee3?q=80&w=2070" 
+              alt="Deep Sahara Dunes near Merzouga" 
+              className="panorama-img"
             />
-            <div className="image-technical-border"></div>
+            <div className="panorama-overlay"></div>
+          </div>
+          
+          <div className="panorama-content">
+            <div className="f-content-main">
+              <Link href="/news/high-atlas-expedition" className="btn btn-primary">
+                <span>READ REPORT</span>
+                <ArrowRight size={18} />
+              </Link>
+              <div className="f-secondary-meta">
+                <span>EST READ: 12 MIN</span>
+                <span>/</span>
+                <span>4,000 WORDS</span>
+              </div>
+            </div>
+            <div className="panorama-meta">
+              <span className="p-tag">ELITE EXPEDITION</span>
+              <span className="p-date">APRIL 2024</span>
+            </div>
+            
+            <h2 className="panorama-title">
+              THE <span className="p-outline">RED</span> SILENCE
+            </h2>
+            
+            <p className="panorama-desc">
+              A 72-hour solo immersion into the Erg Chebbi dunes. We test the limits of navigation, endurance, and the spirit of the modern adventurer in the shifting sands of the Maghreb.
+            </p>
+            
+            <Link href="#" className="panorama-link">
+              <span>EXPLORE THE MANUSCRIPT</span>
+              <ArrowRight size={24} />
+            </Link>
           </div>
         </div>
       </div>
